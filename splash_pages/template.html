@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}} | Snowflake TMT Demo</title>
+    <style>
+        :root {
+            --sf-blue: #29B5E8;
+            --sf-dark: #1E2A3A;
+            --sf-light: #F5F7FA;
+            --sf-accent: #FF6B35;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--sf-dark); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--sf-dark) 0%, #2D4259 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .header .subtitle { font-size: 1.2rem; opacity: 0.9; margin-bottom: 20px; }
+        .header .meta { font-size: 0.95rem; opacity: 0.7; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .intro { font-size: 1.1rem; margin-bottom: 40px; color: #555; }
+        .highlight { background: var(--sf-light); border-left: 4px solid var(--sf-blue); padding: 20px; margin: 30px 0; border-radius: 0 8px 8px 0; }
+        .highlight a { color: var(--sf-blue); text-decoration: none; font-weight: 600; }
+        .section-title { font-size: 1.4rem; color: var(--sf-dark); margin: 40px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--sf-blue); }
+        .agenda { list-style: none; }
+        .agenda li { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; align-items: flex-start; }
+        .agenda li:last-child { border-bottom: none; }
+        .agenda .bullet { width: 30px; height: 30px; background: var(--sf-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0; }
+        .agenda .content { flex: 1; }
+        .agenda .content strong { display: block; margin-bottom: 4px; }
+        .agenda .content span { font-size: 0.9rem; color: #666; }
+        .cta-section { background: var(--sf-dark); color: white; padding: 50px 20px; text-align: center; margin-top: 50px; }
+        .cta-section h2 { margin-bottom: 20px; }
+        .cta-button { display: inline-block; background: var(--sf-blue); color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(41, 181, 232, 0.3); }
+        .objects-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .objects-table th, .objects-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        .objects-table th { background: var(--sf-light); font-weight: 600; }
+        .objects-table code { background: #e8e8e8; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; }
+        .footer { text-align: center; padding: 30px; color: #888; font-size: 0.85rem; }
+        .tag { display: inline-block; background: var(--sf-blue); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-right: 8px; margin-bottom: 8px; }
+        .tag.orange { background: var(--sf-accent); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>{{TITLE}}</h1>
+        <div class="subtitle">{{SUBTITLE}}</div>
+        <div class="meta">{{VERTICAL}} | Cortex Code CLI Workshop</div>
+    </header>
+
+    <div class="container">
+        <p class="intro">{{INTRO_TEXT}}</p>
+
+        <div class="highlight">
+            <strong>Powered by Snowflake Cortex</strong><br>
+            This demo uses <a href="https://www.snowflake.com/en/data-cloud/cortex/">Snowflake Cortex</a> 
+            to deliver AI-powered analytics with semantic views, search services, and intelligent agents 
+            — all running natively on the AI Data Cloud.
+        </div>
+
+        <h3 class="section-title">What You'll Experience</h3>
+        <ul class="agenda">
+            {{AGENDA_ITEMS}}
+        </ul>
+
+        <h3 class="section-title">Demo Objects</h3>
+        <table class="objects-table">
+            <tr><th>Object</th><th>Name</th></tr>
+            {{OBJECTS_TABLE}}
+        </table>
+
+        <h3 class="section-title">Sample Questions for the Agent</h3>
+        <ul class="agenda">
+            {{SAMPLE_QUESTIONS}}
+        </ul>
+
+        <h3 class="section-title">Key Capabilities</h3>
+        <div style="margin: 20px 0;">
+            {{TAGS}}
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Ready to Explore?</h2>
+        <p style="margin-bottom: 25px; opacity: 0.9;">Open the agent in Snowsight and start asking questions</p>
+        <a href="{{SNOWSIGHT_URL}}" class="cta-button">Launch Agent →</a>
+    </div>
+
+    <footer class="footer">
+        © 2026 Snowflake Inc. | TMT Demo Framework | Built with Cortex Code CLI
+    </footer>
+</body>
+</html>

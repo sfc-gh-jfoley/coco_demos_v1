@@ -1,0 +1,31 @@
+﻿SALESFORCE_ACCOUNT_NAME,INDUSTRY,SUB_INDUSTRY,SEGMENT,COUNTRY,GEO,ANNUAL_REVENUE,NUMBER_OF_EMPLOYEES,GLOBAL_2000_RANK,SALESFORCE_OWNER_NAME,FIRST_CAPACITY_CUSTOMER_FY
+Ribeye,Technology,Software - B2B,Commercial,United States,AMSExpansion,281724000000,221000,10,JT Grozak,
+MSFT - Sentinel,Technology,Software - B2B,Enterprise,United States,AMSExpansion,281724000000,221000,10,Bob Manfreda,
+Two Hat Security Ltd.,Technology,Software - B2B,Enterprise,United States,AMSExpansion,254000000000,63,10,Georgia Keaveny,FY21
+MSFT - Viva Engage,Technology,Software - B2B,Enterprise,United States,AMSExpansion,218310000000,221000,10,Bob Manfreda,FY20
+MSFT - MAI,Technology,Software - B2B,Enterprise,United States,AMSExpansion,218310000000,221000,10,Bob Manfreda,
+MSFT - CoreAI,Technology,Software - B2B,Enterprise,United States,AMSExpansion,218310000000,221000,10,Bob Manfreda,
+Verizon VMS / FWA + Family,Telecom,Telco,Majors,United States,USMajors,134095000000,100000,31,Marty Stenson,FY19
+Comcast DX - DCR,Telecom,Telco,Majors,United States,USMajors,123731000000,182000,43,Chris Wolven,
+Comcast Security Analytics,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,123707000000,186000,43,Jordan Reid,FY20
+Comcast Corporation - Xfinity Mobile,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,123707000000,73000,43,Chris Wolven,FY22
+Comcast Technology - Databee,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,123707000000,186000,43,Jordan Reid,FY23
+Comcast DX,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,123707000000,182000,43,Jordan Reid,FY25
+Comcast Business,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,123707000000,182000,43,Jordan Reid,FY24
+AT&T (Global),Telecom,Telco,Majors,United States,USMajors,122428000000,137550,36,Eddie Blackwell,FY19
+Comcast Corporation - ISCO,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,120872000000,182000,43,Jordan Reid,FY24
+"Disney Worldwide Services, Inc. (Ultimate Parent, Contract & Billing Entity)",Media & Entertainment,Media & Streaming,Majors,United States,USMajors,89203000000,177080,71,Ken Gunter,
+T-Mobile USA (primary),Telecom,Telco,Majors,Cyprus,USMajors,79096000000,70000,,Jack Savard,FY21
+"Cisco Systems, Inc.",Technology,Software - B2B,,United States,USMajors,56654000000,359,94,Scott McCarthy,FY19
+Charter Communications Business Intelligence,Telecom,Telco,Majors,United States,USMajors,54607000000,101700,168,Andrew Howe,FY23
+"WarnerMedia Services, LLC",Media & Entertainment,Media & Streaming,Majors,United States,USMajors,41321000000,78,671,Jamie Ensell,FY22
+Salesforce - CDP Integration,Media & Entertainment,AdTech & MarTech,Majors,United States,USMajors,37895000000,76453,147,Ninos Baba,FY24
+FORTCAR SA (DEUNA),Technology,Software - B2B,Enterprise,Uruguay,AMSAcquisition,37096373000,135419,,Marcel Bonardel,FY24
+TD Synnex Corporation,Technology,Technology Development Services,Enterprise,United States,AMSExpansion,36998421000,14970,893,Dan Coletti,FY21
+"Salesforce, Inc.",Technology,Software - B2B,Majors,United States,USMajors,36465000000,76453,147,Ninos Baba,FY21
+Arrow Ecs,Technology,Technology Development Services,Enterprise,France,AMSAcquisition,34580986000,122,1363,Rachel Regan,FY24
+NBCUniversal Media LLC,Media & Entertainment,Media & Streaming,Majors,United States,USMajors,34021000000,53000,43,Alexandra Painter,FY19
+"NBCU - Spark Media Holdings, LLC",Media & Entertainment,Media & Streaming,Majors,United States,USMajors,34021000000,79,43,Alexandra Painter,
+SAP Software,Technology,Software - B2B,Enterprise,United States,AMSAcquisition,33200000000,1531,164,Jon Legregin,
+"Paramount, Inc.",Media & Entertainment,Media & Streaming,Majors,United States,USMajors,30144999000,18600,1103,Geoff Ferguson,FY20
+Adobe - NY,Media & Entertainment,AdTech & MarTech,Majors,United States,USMajors,21505000000,30709,340,Vy Luu,FY16

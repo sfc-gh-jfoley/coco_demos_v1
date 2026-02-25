@@ -1,0 +1,82 @@
+module: call_transcripts
+schema: NETWORK_OPS
+table: CALL_TRANSCRIPTS
+search_service: TRANSCRIPT_SEARCH
+semantic_view: CALL_ANALYSIS_SEMANTIC_VIEW
+agent: NETWORK_ANALYST
+rows: 500
+use_case: "AI-Powered Network Operations - Call transcript analysis for network optimization"
+
+columns:
+  - name: CALL_ID
+    type: VARCHAR
+    format: "CALL-{seq:05d}"
+  - name: TIMESTAMP
+    type: TIMESTAMP
+    range: "last_30_days"
+  - name: CALL_TYPE
+    type: VARCHAR
+    values: [Technical_Support, Billing_Inquiry, Service_Activation, Network_Complaint, Equipment_Issue, Coverage_Problem, Speed_Issues, Outage_Report]
+  - name: DURATION_SECONDS
+    type: NUMBER
+    range: [60, 1800]
+  - name: CALLER_REGION
+    type: VARCHAR
+    values: [Northeast, Southeast, Midwest, Southwest, Northwest, Pacific]
+  - name: NETWORK_TYPE
+    type: VARCHAR
+    values: [5G, 4G_LTE, 3G, Fiber, DSL, Cable]
+  - name: ISSUE_CATEGORY
+    type: VARCHAR
+    values: [Connectivity, Speed, Coverage, Billing, Equipment, Outage, Quality, Setup]
+  - name: RESOLUTION_STATUS
+    type: VARCHAR
+    values: [Resolved, Pending, Escalated, Transferred, Callback_Scheduled]
+  - name: SIGNAL_QUALITY
+    type: VARCHAR
+    values: [Excellent, Good, Fair, Poor, Critical]
+  - name: DROPPED_CALL
+    type: BOOLEAN
+    true_rate: 0.08
+  - name: TRANSCRIPT_SUMMARY
+    type: TEXT
+    search_column: true
+  - name: SENTIMENT_SCORE
+    type: FLOAT
+    range: [-1.0, 1.0]
+  - name: KEYWORDS
+    type: VARCHAR
+  - name: ESCALATED_TO_TIER2
+    type: BOOLEAN
+    true_rate: 0.12
+
+dimensions:
+  - call_type
+  - network_type
+  - issue_category
+  - caller_region
+  - resolution_status
+  - signal_quality
+
+measures:
+  - total_calls: COUNT(*)
+  - avg_duration: AVG(DURATION_SECONDS)
+  - dropped_call_rate: SUM(CASE WHEN DROPPED_CALL THEN 1 ELSE 0 END)::FLOAT / COUNT(*)
+  - escalation_rate: SUM(CASE WHEN ESCALATED_TO_TIER2 THEN 1 ELSE 0 END)::FLOAT / COUNT(*)
+  - avg_sentiment: AVG(SENTIMENT_SCORE)
+
+verified_queries:
+  - "What regions have the most network complaints?"
+  - "Show all dropped calls on 5G network"
+  - "Which issue categories have longest call durations?"
+  - "What's the average sentiment score by region?"
+  - "Show calls escalated to tier 2 this week"
+
+score_column:
+  name: NETWORK_HEALTH_SCORE
+  factors:
+    - signal_quality
+    - dropped_call
+    - escalated_to_tier2
+    - sentiment_score
+    - duration_seconds

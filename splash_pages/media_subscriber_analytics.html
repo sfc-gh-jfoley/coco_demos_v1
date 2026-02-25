@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriber Analytics | Snowflake TMT Demo</title>
+    <style>
+        :root { --sf-blue: #29B5E8; --sf-dark: #1E2A3A; --sf-light: #F5F7FA; --sf-accent: #FF5722; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--sf-dark); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #BF360C 0%, #E64A19 100%); color: white; padding: 60px 20px; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .header .subtitle { font-size: 1.2rem; opacity: 0.9; margin-bottom: 20px; }
+        .header .meta { font-size: 0.95rem; opacity: 0.7; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .intro { font-size: 1.1rem; margin-bottom: 40px; color: #555; }
+        .highlight { background: var(--sf-light); border-left: 4px solid var(--sf-accent); padding: 20px; margin: 30px 0; border-radius: 0 8px 8px 0; }
+        .section-title { font-size: 1.4rem; color: var(--sf-dark); margin: 40px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--sf-accent); }
+        .agenda { list-style: none; }
+        .agenda li { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; align-items: flex-start; }
+        .agenda li:last-child { border-bottom: none; }
+        .agenda .bullet { width: 30px; height: 30px; background: var(--sf-accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; flex-shrink: 0; }
+        .agenda .content { flex: 1; }
+        .agenda .content strong { display: block; margin-bottom: 4px; }
+        .agenda .content span { font-size: 0.9rem; color: #666; }
+        .cta-section { background: linear-gradient(135deg, #BF360C 0%, #E64A19 100%); color: white; padding: 50px 20px; text-align: center; margin-top: 50px; }
+        .cta-button { display: inline-block; background: white; color: #BF360C; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+        .objects-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .objects-table th, .objects-table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        .objects-table th { background: var(--sf-light); font-weight: 600; }
+        .objects-table code { background: #e8e8e8; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; }
+        .footer { text-align: center; padding: 30px; color: #888; font-size: 0.85rem; }
+        .tag { display: inline-block; background: var(--sf-blue); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-right: 8px; margin-bottom: 8px; }
+        .tag.orange { background: var(--sf-accent); }
+        .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 30px 0; }
+        .metric { text-align: center; padding: 20px; background: var(--sf-light); border-radius: 8px; }
+        .metric .value { font-size: 2rem; font-weight: bold; color: var(--sf-accent); }
+        .metric .label { font-size: 0.85rem; color: #666; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Subscriber Analytics</h1>
+        <div class="subtitle">Churn Prediction & Lifecycle Optimization</div>
+        <div class="meta">Media & Entertainment | Cortex Code CLI Workshop</div>
+    </header>
+
+    <div class="container">
+        <p class="intro">
+            Reduce churn and maximize subscriber lifetime value. This demo shows how streaming services 
+            can analyze subscriber lifecycle events, predict churn risk, and optimize retention strategies 
+            using AI-powered analytics.
+        </p>
+
+        <div class="metrics">
+            <div class="metric"><div class="value">5%</div><div class="label">Monthly Churn</div></div>
+            <div class="metric"><div class="value">35%</div><div class="label">Price-Driven Churn</div></div>
+            <div class="metric"><div class="value">22%</div><div class="label">Premium Mix</div></div>
+            <div class="metric"><div class="value">3,000</div><div class="label">Events Analyzed</div></div>
+        </div>
+
+        <div class="highlight">
+            <strong>Powered by Snowflake Cortex</strong><br>
+            This demo uses Snowflake Cortex to analyze subscriber behavior patterns and predict churn risk.
+        </div>
+
+        <h3 class="section-title">What You'll Experience</h3>
+        <ul class="agenda">
+            <li><div class="bullet">1</div><div class="content"><strong>Churn Risk Scoring</strong><span>AI-powered classification of subscribers as Low, Medium, or High churn risk</span></div></li>
+            <li><div class="bullet">2</div><div class="content"><strong>Lifecycle Event Tracking</strong><span>Monitor Signups, Upgrades, Downgrades, Pauses, and Cancellations</span></div></li>
+            <li><div class="bullet">3</div><div class="content"><strong>Cancel Reason Analysis</strong><span>Understand why subscribers leave: Price, Content, Competition, or Other</span></div></li>
+            <li><div class="bullet">4</div><div class="content"><strong>Cohort Analysis</strong><span>Analyze engagement and retention by tenure and subscription tier</span></div></li>
+            <li><div class="bullet">5</div><div class="content"><strong>Win-Back Search</strong><span>Search notes: "Find successful win-back attempts"</span></div></li>
+        </ul>
+
+        <h3 class="section-title">Demo Objects</h3>
+        <table class="objects-table">
+            <tr><th>Object</th><th>Name</th></tr>
+            <tr><td>Database</td><td><code>TMT_MEDIA_DEMO</code></td></tr>
+            <tr><td>Schema</td><td><code>SUBSCRIBERS</code></td></tr>
+            <tr><td>Table</td><td><code>SUBSCRIBER_EVENTS</code></td></tr>
+            <tr><td>Search Service</td><td><code>SUBSCRIBER_SEARCH</code></td></tr>
+            <tr><td>Semantic View</td><td><code>SUBSCRIBER_SEMANTIC_VIEW</code></td></tr>
+            <tr><td>Agent</td><td><code>SUBSCRIBER_ANALYST</code></td></tr>
+        </table>
+
+        <h3 class="section-title">Sample Questions for the Agent</h3>
+        <ul class="agenda">
+            <li><div class="bullet">?</div><div class="content"><strong>"What's our churn rate by subscription tier?"</strong><span>Tier-level retention analysis</span></div></li>
+            <li><div class="bullet">?</div><div class="content"><strong>"Show upgrade vs downgrade trends"</strong><span>Plan movement analysis</span></div></li>
+            <li><div class="bullet">?</div><div class="content"><strong>"Top cancel reasons this month"</strong><span>Churn driver identification</span></div></li>
+            <li><div class="bullet">?</div><div class="content"><strong>"Find subscribers who mentioned competitor"</strong><span>Competitive intelligence</span></div></li>
+        </ul>
+
+        <h3 class="section-title">Key Capabilities</h3>
+        <div style="margin: 20px 0;">
+            <span class="tag">Cortex Analyst</span>
+            <span class="tag">Cortex Search</span>
+            <span class="tag">Semantic Views</span>
+            <span class="tag">AI Agents</span>
+            <span class="tag orange">Churn Prediction</span>
+            <span class="tag orange">Retention Analytics</span>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Ready to Build This?</h2>
+        <p style="margin-bottom: 25px; opacity: 0.9;">Open the Subscriber Analyst and reduce churn</p>
+        <a href="https://events.snowflake.com/register" class="cta-button">Register Now →</a>
+    </div>
+
+    <footer class="footer">
+        © 2026 Snowflake Inc. | TMT Demo Framework | Built with Cortex Code CLI
+    </footer>
+</body>
+</html>

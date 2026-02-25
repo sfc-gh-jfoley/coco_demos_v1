@@ -1,0 +1,82 @@
+module: viewer_engagement
+schema: CONTENT
+table: VIEWER_ENGAGEMENT
+search_service: CONTENT_SEARCH
+semantic_view: CONTENT_SEMANTIC_VIEW
+agent: CONTENT_ANALYST
+rows: 2000
+use_case: "Content Personalization - Viewer sentiment analysis and recommendation optimization"
+
+columns:
+  - name: VIEW_ID
+    type: VARCHAR
+    format: "VIEW-{seq:06d}"
+  - name: TIMESTAMP
+    type: TIMESTAMP
+    range: "last_30_days"
+  - name: VIEWER_ID
+    type: VARCHAR
+    format: "VWR-{random:8}"
+  - name: CONTENT_ID
+    type: VARCHAR
+    format: "CNT-{random:5}"
+  - name: CONTENT_TYPE
+    type: VARCHAR
+    values: [Movie, Series_Episode, Documentary, Live_Event, Sports, News, Short_Form]
+  - name: GENRE
+    type: VARCHAR
+    values: [Drama, Comedy, Action, Thriller, Sci_Fi, Reality, Sports, News, Kids, Documentary]
+  - name: PLATFORM
+    type: VARCHAR
+    values: [Mobile_App, Smart_TV, Web, Gaming_Console, Tablet, Set_Top_Box]
+  - name: WATCH_DURATION_MINUTES
+    type: NUMBER
+    range: [1, 180]
+  - name: COMPLETION_RATE
+    type: FLOAT
+    range: [0.05, 1.00]
+  - name: SENTIMENT_SCORE
+    type: FLOAT
+    range: [-1.0, 1.0]
+  - name: RECOMMENDATION_SOURCE
+    type: VARCHAR
+    values: [Personalized, Trending, New_Release, Continue_Watching, Because_You_Watched, Editorial_Pick]
+  - name: BINGE_SESSION
+    type: BOOLEAN
+    true_rate: 0.25
+  - name: VIEWER_SEGMENT
+    type: VARCHAR
+    values: [Power_User, Regular, Casual, New_Subscriber, Churning, Reactivated]
+  - name: REVIEW_TEXT
+    type: TEXT
+    search_column: true
+    null_rate: 0.70
+
+dimensions:
+  - content_type
+  - genre
+  - platform
+  - viewer_segment
+  - recommendation_source
+
+measures:
+  - total_views: COUNT(*)
+  - avg_completion_rate: AVG(COMPLETION_RATE)
+  - avg_sentiment: AVG(SENTIMENT_SCORE)
+  - avg_watch_duration: AVG(WATCH_DURATION_MINUTES)
+  - binge_rate: SUM(CASE WHEN BINGE_SESSION THEN 1 ELSE 0 END)::FLOAT / COUNT(*)
+
+verified_queries:
+  - "What genres have highest completion rates?"
+  - "Show sentiment trends for original content"
+  - "Which platforms have best engagement?"
+  - "What content drives binge watching?"
+  - "Show churning viewers with high previous engagement"
+
+score_column:
+  name: CONTENT_PERFORMANCE_SCORE
+  factors:
+    - completion_rate
+    - sentiment_score
+    - binge_session
+    - watch_duration_minutes

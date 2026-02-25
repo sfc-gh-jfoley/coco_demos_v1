@@ -1,0 +1,16 @@
+vertical: telecom
+database: TMT_TELCO_DEMO
+warehouse: TELCO_WH
+schemas:
+  - NETWORK_OPS
+  - BUSINESS_OPS
+  - CUSTOMER_EXP
+  - SERVICES
+modules:
+  - network_ops/call_transcripts
+  - network_ops/network_assets
+  - network_ops/network_telemetry
+  - business_ops/billing_transactions
+  - business_ops/marketing_campaigns
+  - services/cleanroom_insights
+  - customer_exp/contact_center

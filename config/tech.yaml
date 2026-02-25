@@ -1,0 +1,9 @@
+vertical: technology
+database: TMT_TECH_DEMO
+warehouse: TECH_WH
+schemas:
+  - ML_OPS
+  - ANALYTICS
+modules:
+  - ml_ops/model_registry
+  - analytics/customer_behavior

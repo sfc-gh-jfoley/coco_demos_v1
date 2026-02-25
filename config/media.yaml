@@ -1,0 +1,13 @@
+vertical: media_entertainment
+database: TMT_MEDIA_DEMO
+warehouse: MEDIA_WH
+schemas:
+  - CONTENT
+  - AUDIENCE
+  - MONETIZATION
+modules:
+  - content/viewer_engagement
+  - audience/subscriber_analytics
+  - monetization/ad_inventory
+  - monetization/live_events
+  - monetization/fraud_signals

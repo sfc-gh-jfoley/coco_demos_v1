@@ -1,0 +1,76 @@
+module: subscriber_analytics
+schema: AUDIENCE
+table: SUBSCRIBER_ANALYTICS
+search_service: SUBSCRIBER_SEARCH
+semantic_view: SUBSCRIBER_SEMANTIC_VIEW
+agent: SUBSCRIBER_ANALYST
+rows: 1500
+use_case: "Subscriber Analytics - Churn prediction and retention optimization"
+
+columns:
+  - name: SUBSCRIBER_ID
+    type: VARCHAR
+    format: "SUB-{seq:06d}"
+  - name: SNAPSHOT_DATE
+    type: DATE
+    value: "CURRENT_DATE"
+  - name: SUBSCRIPTION_TYPE
+    type: VARCHAR
+    values: [Monthly, Annual, Free_Trial, Student, Family, Premium]
+  - name: SUBSCRIPTION_TIER
+    type: VARCHAR
+    values: [Basic, Standard, Premium, Ad_Supported]
+  - name: TENURE_MONTHS
+    type: NUMBER
+    range: [1, 84]
+  - name: MONTHLY_PRICE
+    type: FLOAT
+    range: [0, 25]
+  - name: LIFETIME_VALUE
+    type: FLOAT
+    derived: "MONTHLY_PRICE * TENURE_MONTHS"
+  - name: LAST_LOGIN_DAYS_AGO
+    type: NUMBER
+    range: [0, 90]
+  - name: MONTHLY_WATCH_HOURS
+    type: NUMBER
+    range: [0, 200]
+  - name: CHURN_RISK_SCORE
+    type: FLOAT
+    range: [0.00, 1.00]
+  - name: ENGAGEMENT_TREND
+    type: VARCHAR
+    values: [Increasing, Stable, Declining, Dormant]
+  - name: RETENTION_OFFER_ELIGIBLE
+    type: BOOLEAN
+    true_rate: 0.30
+  - name: SUBSCRIBER_NOTES
+    type: TEXT
+    search_column: true
+
+dimensions:
+  - subscription_type
+  - subscription_tier
+  - engagement_trend
+
+measures:
+  - total_subscribers: COUNT(*)
+  - avg_tenure: AVG(TENURE_MONTHS)
+  - total_ltv: SUM(LIFETIME_VALUE)
+  - avg_watch_hours: AVG(MONTHLY_WATCH_HOURS)
+  - at_risk_count: SUM(CASE WHEN CHURN_RISK_SCORE > 0.7 THEN 1 ELSE 0 END)
+
+verified_queries:
+  - "Show high-value subscribers at risk of churning"
+  - "What's the average tenure by subscription tier?"
+  - "Show subscribers with declining engagement"
+  - "What's the churn risk distribution?"
+  - "How many subscribers are retention offer eligible?"
+
+score_column:
+  name: RETENTION_PRIORITY_SCORE
+  factors:
+    - lifetime_value
+    - churn_risk_score
+    - engagement_trend
+    - tenure_months

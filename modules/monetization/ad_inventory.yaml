@@ -1,0 +1,84 @@
+module: ad_inventory
+schema: MONETIZATION
+table: AD_INVENTORY
+search_service: AD_SEARCH
+semantic_view: AD_SALES_SEMANTIC_VIEW
+agent: AD_SALES_ANALYST
+rows: 1800
+use_case: "Ad Sales Optimization - Inventory yield management and revenue optimization"
+
+columns:
+  - name: INVENTORY_ID
+    type: VARCHAR
+    format: "INV-{seq:06d}"
+  - name: DATE
+    type: DATE
+    range: "last_30_days"
+  - name: CONTENT_TYPE
+    type: VARCHAR
+    values: [Live_Sports, Primetime_Drama, News, Reality, Movies, Kids, Streaming_Original]
+  - name: DAYPART
+    type: VARCHAR
+    values: [Early_Morning, Daytime, Prime_Access, Primetime, Late_Night, Overnight, Weekend]
+  - name: AD_FORMAT
+    type: VARCHAR
+    values: [Video_15s, Video_30s, Video_60s, Display_Banner, Interactive, Shoppable, Pause_Ad]
+  - name: IMPRESSIONS_AVAILABLE
+    type: NUMBER
+    range: [10000, 5000000]
+  - name: IMPRESSIONS_SOLD
+    type: NUMBER
+    derived: "IMPRESSIONS_AVAILABLE * FILL_RATE"
+  - name: FILL_RATE
+    type: FLOAT
+    range: [0.40, 0.98]
+  - name: CPM_FLOOR
+    type: FLOAT
+    range: [5, 50]
+  - name: CPM_ACTUAL
+    type: FLOAT
+    range: [5, 150]
+  - name: REVENUE
+    type: FLOAT
+    derived: "IMPRESSIONS_SOLD * CPM_ACTUAL / 1000"
+  - name: ADVERTISER_CATEGORY
+    type: VARCHAR
+    values: [Automotive, CPG, Retail, Tech, Financial, Pharma, Travel, Entertainment]
+  - name: VIEWABILITY_RATE
+    type: FLOAT
+    range: [0.60, 0.98]
+  - name: PREMIUM_PLACEMENT
+    type: BOOLEAN
+    true_rate: 0.25
+  - name: OPTIMIZATION_NOTES
+    type: TEXT
+    search_column: true
+
+dimensions:
+  - content_type
+  - daypart
+  - ad_format
+  - advertiser_category
+
+measures:
+  - total_impressions: SUM(IMPRESSIONS_AVAILABLE)
+  - sold_impressions: SUM(IMPRESSIONS_SOLD)
+  - total_revenue: SUM(REVENUE)
+  - avg_fill_rate: AVG(FILL_RATE)
+  - avg_cpm: AVG(CPM_ACTUAL)
+  - avg_viewability: AVG(VIEWABILITY_RATE)
+
+verified_queries:
+  - "What content types generate highest CPMs?"
+  - "Show fill rate trends by daypart"
+  - "Which advertiser categories spend most?"
+  - "What's our premium inventory utilization?"
+  - "Show unsold inventory for primetime"
+
+score_column:
+  name: YIELD_SCORE
+  factors:
+    - fill_rate
+    - cpm_actual
+    - viewability_rate
+    - premium_placement

@@ -1,0 +1,89 @@
+module: model_registry
+schema: ML_OPS
+table: MODEL_REGISTRY
+search_service: MODEL_SEARCH
+semantic_view: MLOPS_SEMANTIC_VIEW
+agent: MLOPS_ANALYST
+rows: 800
+use_case: "ML Model Development - GPU-powered model deployment and monitoring"
+
+columns:
+  - name: MODEL_ID
+    type: VARCHAR
+    format: "MDL-{seq:05d}"
+  - name: TIMESTAMP
+    type: TIMESTAMP
+    range: "last_90_days"
+  - name: MODEL_NAME
+    type: VARCHAR
+    examples: [recommendation_v3, fraud_detector_prod, churn_predictor, content_classifier]
+  - name: MODEL_TYPE
+    type: VARCHAR
+    values: [Classification, Regression, Recommendation, NLP, Computer_Vision, Time_Series, Embedding, LLM_Fine_Tune]
+  - name: FRAMEWORK
+    type: VARCHAR
+    values: [PyTorch, TensorFlow, XGBoost, LightGBM, Scikit_Learn, HuggingFace, Custom]
+  - name: ENVIRONMENT
+    type: VARCHAR
+    values: [Development, Staging, Production, A_B_Test, Shadow]
+  - name: GPU_TYPE
+    type: VARCHAR
+    values: [A100, H100, V100, T4, None]
+  - name: TRAINING_COST
+    type: FLOAT
+    range: [10, 50000]
+  - name: INFERENCE_LATENCY_MS
+    type: NUMBER
+    range: [1, 5000]
+  - name: ACCURACY_VALUE
+    type: FLOAT
+    range: [0.70, 0.99]
+  - name: DATA_DRIFT_SCORE
+    type: FLOAT
+    range: [0.00, 0.50]
+  - name: DEPLOYMENT_STATUS
+    type: VARCHAR
+    values: [Active, Deprecated, Failed, Pending, Canary]
+  - name: REQUESTS_24H
+    type: NUMBER
+    range: [0, 10000000]
+  - name: ERRORS_24H
+    type: NUMBER
+    range: [0, 10000]
+  - name: OWNER_TEAM
+    type: VARCHAR
+    values: [ML_Platform, Product_ML, Research, Data_Science, Fraud_Team]
+  - name: MODEL_CARD_NOTES
+    type: TEXT
+    search_column: true
+
+dimensions:
+  - model_type
+  - framework
+  - environment
+  - deployment_status
+  - gpu_type
+  - owner_team
+
+measures:
+  - total_models: COUNT(*)
+  - active_models: SUM(CASE WHEN DEPLOYMENT_STATUS = 'Active' THEN 1 ELSE 0 END)
+  - avg_latency: AVG(INFERENCE_LATENCY_MS)
+  - avg_accuracy: AVG(ACCURACY_VALUE)
+  - total_training_cost: SUM(TRAINING_COST)
+  - error_rate: SUM(ERRORS_24H)::FLOAT / NULLIF(SUM(REQUESTS_24H), 0)
+
+verified_queries:
+  - "What models have highest error rates?"
+  - "Show production models with data drift"
+  - "Which teams have most deployed models?"
+  - "What's the average training cost by model type?"
+  - "Which models need retraining?"
+
+score_column:
+  name: MODEL_HEALTH_SCORE
+  factors:
+    - error_rate
+    - data_drift_score
+    - inference_latency_ms
+    - accuracy_value

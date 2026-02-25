@@ -1,0 +1,84 @@
+module: contact_center
+schema: CUSTOMER_EXP
+table: CONTACT_CENTER_INTERACTIONS
+search_service: INTERACTION_SEARCH
+semantic_view: CONTACT_CENTER_SEMANTIC_VIEW
+agent: CX_ANALYST
+rows: 1500
+use_case: "Contact Center AI - Next best action and experience optimization"
+
+columns:
+  - name: INTERACTION_ID
+    type: VARCHAR
+    format: "CCI-{seq:06d}"
+  - name: TIMESTAMP
+    type: TIMESTAMP
+    range: "last_30_days"
+  - name: CUSTOMER_ID
+    type: VARCHAR
+    format: "CUST-{random:8}"
+  - name: AGENT_ID
+    type: VARCHAR
+    format: "AGT-{random:3}"
+  - name: CHANNEL
+    type: VARCHAR
+    values: [Voice, Chat, Email, Social, Video, SMS, Self_Service]
+  - name: CONTACT_REASON
+    type: VARCHAR
+    values: [Billing_Question, Technical_Support, Plan_Change, Complaint, Cancel_Request, New_Service, Status_Check]
+  - name: SENTIMENT_REALTIME
+    type: VARCHAR
+    values: [Very_Negative, Negative, Neutral, Positive, Very_Positive]
+  - name: HANDLE_TIME_SECONDS
+    type: NUMBER
+    range: [60, 1800]
+  - name: WAIT_TIME_SECONDS
+    type: NUMBER
+    range: [0, 600]
+  - name: FIRST_CONTACT_RESOLUTION
+    type: BOOLEAN
+    true_rate: 0.72
+  - name: CSAT_SCORE
+    type: NUMBER
+    range: [1, 5]
+    null_rate: 0.30
+  - name: NEXT_BEST_ACTION_SUGGESTED
+    type: VARCHAR
+  - name: NBA_ACCEPTED
+    type: BOOLEAN
+    true_rate: 0.65
+  - name: UPSELL_CONVERTED
+    type: BOOLEAN
+    true_rate: 0.12
+  - name: RESOLUTION_NOTES
+    type: TEXT
+    search_column: true
+
+dimensions:
+  - channel
+  - contact_reason
+  - sentiment_realtime
+  - agent_id
+
+measures:
+  - total_interactions: COUNT(*)
+  - avg_handle_time: AVG(HANDLE_TIME_SECONDS)
+  - avg_wait_time: AVG(WAIT_TIME_SECONDS)
+  - fcr_rate: SUM(CASE WHEN FIRST_CONTACT_RESOLUTION THEN 1 ELSE 0 END)::FLOAT / COUNT(*)
+  - avg_csat: AVG(CSAT_SCORE)
+  - nba_acceptance_rate: SUM(CASE WHEN NBA_ACCEPTED THEN 1 ELSE 0 END)::FLOAT / COUNT(*)
+
+verified_queries:
+  - "What's our first contact resolution rate by channel?"
+  - "Show agents with highest CSAT scores"
+  - "Which contact reasons have longest handle times?"
+  - "What's the NBA acceptance rate by agent?"
+  - "Show sentiment trends over time"
+
+score_column:
+  name: EXPERIENCE_SCORE
+  factors:
+    - first_contact_resolution
+    - sentiment_realtime
+    - handle_time_seconds
+    - csat_score
